@@ -1,0 +1,10 @@
+# Temporary diagram compilation and preview captures stay local.
+site/figure-render/
+site/architecture-page.png
+site/preview-*.png
+site/.demo-runtime/
+site/demo-face-input.png
+site/demo-output.json
+site/demo-face-hands-input.png
+site/demo-face-smirk-hands-input.png
+site/expression*-output.json

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cyril Hup — Computer Vision & AI</title>
+  <meta name="description" content="Selected research and software projects by Cyril Hup, a master's student at ÉTS working toward research in computer vision and AI.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231b2b41'/%3E%3Ctext x='5' y='23' font-family='Georgia' font-size='22' fill='white'%3EC%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header wrap">
+  <a class="wordmark" href="#top" aria-label="Cyril Hup, home">CH<span>.</span></a>
+  <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <a class="github" href="https://github.com/CyrilHup">GitHub</a>
+  <div class="language" aria-label="Language"><span aria-current="page" lang="en">EN</span><a href="fr.html" lang="fr" hreflang="fr" aria-label="Lire en français">FR</a></div>
+</header>
+<main id="main" class="wrap">
+  <section class="intro" id="top" aria-labelledby="intro-title">
+    <div class="eyebrow">Computer vision / Machine learning / Software</div>
+    <h1 id="intro-title">Cyril Hup<span>.</span></h1>
+    <div class="intro-bottom"><p>I train vision models and build web and data tools. Master’s student at ÉTS, former software engineering intern at Nokia.</p><p class="intro-note">Montréal, Canada<br>INSA · POSTECH · ÉTS</p></div>
+  </section>
+  <section id="work" aria-labelledby="work-title">
+    <div class="section-heading"><h2 id="work-title">Selected work</h2><span>Research & personal projects</span></div>
+    <div id="projects">
+      <article class="project" id="tta">
+        <div class="project-copy"><div class="project-meta">01 / Research · ÉTS · 2026</div><h3>Recoverable state for<br>adaptive vision models.</h3><p>A study of isolated, recoverable state for test-time adaptation: how a vision model continues learning while its serving system handles multiple streams and worker failure.</p><p class="tech">Python · PyTorch · ResNet-18 · Tent</p><details><summary>Project notes</summary><div class="detail-copy"><p>Individual MGL870 research project. I implemented and compared frozen, shared-state, isolated-state and stream-affinity strategies for test-time adaptation on CIFAR-10-C.</p><p>The work combines model adaptation, concurrent serving, state snapshots and worker recovery. Experiment scripts, versioned configurations and analysis notebooks track predictive quality, latency, goodput and recovery events. The architecture uses separate stream owners on a shared GPU, with a surviving controller coordinating recovery.</p><p>Individual research · MGL870</p></div></details></div>
+        <figure><button class="image-button" data-enlarge aria-label="Enlarge: From input streams to recoverable model state"><img src="assets/tta-overview.svg" alt="From input streams to recoverable model state. The controller sends each stream to its own model owner. Each owner adapts independently; writer threads save recovery capsules. Dashed arrows show persistence and recovery, coordinated by the surviving controller on a shared GPU." loading="lazy"></button><figcaption>From input streams to recoverable model state · The controller sends each stream to its own model owner. Each owner adapts independently; writer threads save recovery capsules. Dashed arrows show persistence and recovery, coordinated by the surviving controller on a shared GPU.</figcaption></figure>
+      </article>
+      <article class="project" id="expression">
+        <div class="project-copy"><div class="project-meta">02 / Computer vision · POSTECH · 2025</div><h3>Facial expression<br>recognition, live.</h3><p>A webcam application that maps predicted facial-expression classes to emoji, with a custom convolutional network and an ONNX inference path.</p><p class="tech">PyTorch · OpenCV · MediaPipe · ONNX Runtime</p><details><summary>Project notes</summary><div class="detail-copy"><p>I designed and trained a CNN with Squeeze-and-Excitation attention, then connected it to a webcam interface: face detection, expression inference, gesture recognition and emoji combinations.</p><p>The project includes an ONNX inference path, MediaPipe face and hand landmarks, temporal smoothing and an interactive display. The training report records a best validation accuracy of 82.13%.</p><p>Individual POSTECH course project.</p></div></details><div class="project-links"><a href="https://github.com/CyrilHup/real_time_facial_expression_recognition_for_automatic_emoji_matching">View source</a><a href="https://github.com/CyrilHup/real_time_facial_expression_recognition_for_automatic_emoji_matching/blob/main/report/report.tex">Read report source</a></div></div>
+        <figure><button class="image-button" data-enlarge aria-label="Enlarge: AI-generated person · Actual app results"><img src="assets/expression-smirk-hands-demo.png" alt="AI-generated person · Actual app results. A selected still-image demonstration: the saved model predicts “Smug + Peace” with a 79% adjusted facial score. MediaPipe recognizes the peace sign; the interface displays the combined emoji, class scores and hand landmarks." loading="lazy"></button><figcaption>AI-generated person · Actual app results · A selected still-image demonstration: the saved model predicts “Smug + Peace” with a 79% adjusted facial score. MediaPipe recognizes the peace sign; the interface displays the combined emoji, class scores and hand landmarks.</figcaption></figure>
+      </article>
+      <article class="project software" id="pedagogy">
+        <div class="project-copy"><div class="project-meta">03 / Collaborative AI product</div><h3>Twiny.<br>Adaptive learning.</h3><p>An adaptive learning platform connecting exercises, observed progress and AI-assisted tutoring. A collaborative project, also called Système pédagogique, with a working public website.</p><p class="tech">Next.js · TypeScript · Supabase · LLM APIs</p><details><summary>Project notes</summary><div class="detail-copy"><p>The application combines a learning-state model, contextual recommendations and a streaming tutor. My contributions to the shared repository include interface changes, navigation and page metadata.</p><p>The images follow the public diagnostic demonstration from a Python question to its explanation, then show the website introducing the platform.</p></div></details><div class="project-links"><a href="https://github.com/maxp45160-pixel/systeme-pedagogique">View source</a><a href="https://systeme-pedagogique-nine.vercel.app">Visit website</a></div></div>
+        <figure><button class="image-button" data-enlarge aria-label="Enlarge: Twiny’s diagnostic demonstration"><img src="assets/twiny-question.png" alt="Twiny’s diagnostic demonstration. A scripted, interactive Python question about shared list references. The interface connects an exercise to a diagnostic learning flow." loading="lazy"></button><figcaption>Twiny’s diagnostic demonstration · A scripted, interactive Python question about shared list references. The interface connects an exercise to a diagnostic learning flow.</figcaption></figure>
+      </article>
+      <article class="project software" id="sport">
+        <div class="project-copy"><div class="project-meta">04 / Personal software</div><h3>Sport Calendar.</h3><p>A training calendar built around my trail-running plan: weekly sessions, flexible strength work, activity history and Garmin workout integration.</p><p class="tech">React · TypeScript · Supabase · Capacitor</p><details><summary>Project notes</summary><div class="detail-copy"><p>I built the calendar around my trail-running preparation, with weekly planning, flexible strength sessions, GPX imports, account data and an Android app through Capacitor.</p><p>The software connects planning and Garmin activity history, and coordinates workout identifiers across calendar and server operations. The images show the weekly plan, modeled training-load trends and recorded activity telemetry.</p></div></details><div class="project-links"><a href="https://github.com/CyrilHup/app_sport_calendar">View source</a></div></div>
+        <figure><button class="image-button" data-enlarge aria-label="Enlarge: The weekly planning view"><img src="assets/sport.png" alt="The weekly planning view. Running, strength work and mobility in one weekly calendar. This local planning preview shows the interface without imported activity history." loading="lazy"></button><figcaption>The weekly planning view · Running, strength work and mobility in one weekly calendar. This local planning preview shows the interface without imported activity history.</figcaption></figure>
+      </article>
+      <article class="project software" id="routes">
+        <div class="project-copy"><div class="project-meta">05 / Personal software</div><h3>Route Optimizer.</h3><p>A map-based tool for planning multi-stop routes, importing locations and exporting a route as a PDF or GPX file.</p><p class="tech">React · TypeScript · Leaflet · OpenStreetMap</p><details><summary>Project notes</summary><div class="detail-copy"><p>I rebuilt my earlier Python route-planning project in React and TypeScript. The interface supports French address search, CSV/Excel/JSON imports, route visualization and PDF/GPX export.</p><p>Routing uses OSRM’s car profile, with an optional OpenRouteService HGV profile for truck-aware routes.</p><p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p></div></details><div class="project-links"><a href="https://github.com/CyrilHup/maps_tourn-es_camions">View source</a></div></div>
+        <figure><button class="image-button" data-enlarge aria-label="Enlarge: From imported stops to a calculated route"><img src="assets/routes-optimized.png" alt="From imported stops to a calculated route. Five sample stops around Paris, with an OSRM car-route estimate of 116.4 km and 1 h 59 min. The map makes the stop order and route visible. © OpenStreetMap contributors." loading="lazy"></button><figcaption>From imported stops to a calculated route · Five sample stops around Paris, with an OSRM car-route estimate of 116.4 km and 1 h 59 min. The map makes the stop order and route visible. © OpenStreetMap contributors.</figcaption></figure>
+      </article>
+    </div>
+  </section>
+  <section id="about" class="about" aria-labelledby="about-title">
+<div><div class="eyebrow">Background &amp; experience</div><h2 id="about-title">Computer vision,<br>AI &amp; the systems<br>around them.</h2>
+<dl class="timeline">
+<div><dt>ÉTS <span>2026–2028</span></dt><dd>Master’s in Software Engineering, thesis track · Montréal</dd></div>
+<div><dt>INSA Centre Val de Loire <span>2022–2027</span></dt><dd>Engineering studies in Security &amp; Information Technology · France</dd></div>
+<div><dt>POSTECH <span>2025–2026</span></dt><dd>Exchange studies · Deep learning · South Korea</dd></div>
+</dl></div>
+<div class="about-copy"><p>I’m a French master’s student at ÉTS in Montréal, preparing for research in computer vision and AI at LIVIA. My background combines engineering studies at INSA Centre Val de Loire and an exchange at POSTECH.</p>
+<p>I’m interested in vision models, adaptation and efficient inference, alongside the software and experiments needed to understand their behavior.</p>
+<div class="experience" id="experience"><h3>Nokia <span>April–August 2026 · France</span></h3><p>Software Engineering Intern</p><p>Built internal web and data tools with React, TypeScript and Python, focusing on data processing, visualization and usable interfaces.</p></div>
+<h3 class="skills-title">Skills across projects, work &amp; coursework</h3>
+<dl class="skills">
+<div><dt>Learning &amp; vision</dt><dd><a href="#expression">PyTorch, OpenCV, MediaPipe, ONNX Runtime</a>; Albumentations, TensorFlow</dd></div>
+<div><dt>Research practice</dt><dd><a href="#tta">Experiment configuration, evaluation protocols, notebooks, reproducible analysis</a></dd></div>
+<div><dt>Web software</dt><dd><a href="#pedagogy">TypeScript, JavaScript, React, Next.js, Node.js, APIs</a></dd></div>
+<div><dt>Data &amp; tooling</dt><dd>Python, pandas, NumPy, visualization, Web Workers, Docker, Nginx, Git</dd></div>
+<div><dt>Engineering foundations</dt><dd>C, Java, PHP, HTML/CSS · Engineering projects and coursework</dd></div>
+<div><dt>Collaboration</dt><dd>Technical writing, independent implementation, collaborative software development</dd></div>
+<div><dt>Networks &amp; security</dt><dd>Socket programming, Wireshark, Nmap, Metasploit · INSA coursework</dd></div>
+</dl>
+<p class="skills-context">Outside engineering, I have led a cheerleading team and served as president of a cooking association.</p>
+<details class="earlier-work"><summary>Earlier engineering projects</summary><div class="detail-copy"><p>In a group OpenSyllabus course project, I implemented most of the code: Symfony/PHP features for course records, curriculum fields, search and navigation.</p><p>I also worked on a Pygame strategy-game prototype and its collaborative networked extension, including unit behavior, pathfinding and game-state exchange.</p><div class="project-links"><a href="https://github.com/ameliesvnt/Projet-application-Exports-pour-OpenSyllabus">OpenSyllabus source</a><a href="https://github.com/CyrilHup/Projet_python_3A_upgrade">Strategy-game source</a></div></div></details>
+<p class="spoken-languages">French · native &nbsp; / &nbsp; English · TOEIC 990/990 &nbsp; / &nbsp; Spanish · B1</p>
+<details class="coursework"><summary>Coursework: GPU training</summary><div class="detail-copy"><p>For a POSTECH deep-learning lab, I completed DDP process setup, model wrapping, distributed sampling and DALI data loading within the supplied framework.</p><p><a href="https://github.com/CyrilHup/lab4_deeplearningimplementation">View coursework source</a></p></div></details>
+</div></section>
+  <section class="contact" id="contact" aria-labelledby="contact-title"><div class="eyebrow">Contact</div><h2 id="contact-title">Get in touch.</h2><div class="contact-links"><a href="mailto:cyril.hup@gmail.com">cyril.hup@gmail.com</a><a href="https://www.linkedin.com/in/cyril-hup-98492330a/">LinkedIn</a><a href="https://github.com/CyrilHup">GitHub</a></div></section>
+</main>
+<footer class="wrap"><span>Cyril Hup</span><span>Selected work · 2026</span><a href="#top">Back to top</a></footer>
+<dialog id="image-viewer" aria-label="Project image"><button class="close-image" aria-label="Close image">Close</button><img alt=""></dialog>
+</body></html>
